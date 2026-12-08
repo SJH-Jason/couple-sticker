@@ -14,7 +14,7 @@ function render(){
   $('progressText').textContent=`${n} / ${C.SIZE} 點`;$('completedCount').textContent=`已完成 ${state.cards.filter(c=>c.completed_at).length} 張`;$('progressFill').style.width=`${100*n/C.SIZE}%`;
   $('viewLabel').textContent=active?'目前集點卡':'歷史集點卡';$('prevCard').disabled=view<=1||busy;$('nextView').disabled=view>=state.current||busy;
   $('nextCard').hidden=!(role==='receiver'&&active&&n===C.SIZE&&state.current<C.MAX);$('nextCard').disabled=busy;
-  const redeemed=Boolean(card.redeemed_at);$('redeemedStamp').hidden=!redeemed;
+  const redeemed=Boolean(card.redeemed_at);if($('redeemedStamp'))$('redeemedStamp').hidden=!redeemed;
   if($('redeemBtn')){$('redeemBtn').hidden=!(role==='receiver'&&Boolean(card.completed_at)&&!redeemed);$('redeemBtn').disabled=busy}
   $('finalMessage').hidden=!(state.current===C.MAX&&state.cards.at(-1).completed_at);
   $('slots').replaceChildren();card.slots.forEach((code,i)=>{const filled=code!=='A';const b=el('button','slot'+(filled?' filled':''));b.type='button';b.dataset.slot=i;b.setAttribute('aria-label',`第 ${i+1} 格 ${filled?info(code)[0]:'空白'}`);if(filled)b.append(img(code));else b.textContent=String(i+1).padStart(2,'0');b.disabled=busy||role!=='receiver'||!active||filled;if(!filled&&selectedId&&active&&!busy)b.classList.add('highlight');b.addEventListener('click',()=>{if(selectedId)place(selectedId,i)});$('slots').append(b)});
@@ -41,7 +41,7 @@ function startDrag(e,item,b){if(busy||drag||e.button!==0||b.disabled)return;e.pr
 }
 $('prevCard').onclick=()=>{view--;selectedId=null;render()};$('nextView').onclick=()=>{view++;selectedId=null;render()};$('refresh').onclick=async()=>{await refresh()};
 $('nextCard').onclick=async()=>{if(await act('next',{card:state.current})){note(`第 ${state.current} 張卡開始囉！`);burst(innerWidth/2,innerHeight/2,true)}};
-$('redeemBtn').onclick=async()=>{if(await act('redeem',{card:view})){note('已兌換，蓋上可愛章啦！♡');burst(innerWidth/2,innerHeight/2,true)}};
+if($('redeemBtn'))$('redeemBtn').onclick=async()=>{if(await act('redeem',{card:view})){note('已兌換，蓋上可愛章啦！♡');burst(innerWidth/2,innerHeight/2,true)}};
 if(role==='sender')$('sendBtn').onclick=async()=>{const quantity=Number($('quantity').value);if(await act('send',{code:selectedCode,quantity})){note(`已派發 ${info(selectedCode)[0]} × ${quantity} ♡`);burst(innerWidth/2,innerHeight*.7)}};
 $('settingsBtn').onclick=()=>{$('settingsError').textContent='';$('settings').showModal()};$('closeSettings').onclick=()=>{$('token').value='';$('settings').close()};$('settings').addEventListener('close',()=>{$('token').value=''});
 $('settingsForm').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;render();try{const s=await S.connect($('token').value);accept(s,true);$('token').value='';$('settings').close();note('已連接 GitHub 私有資料庫')}catch(err){$('settingsError').textContent=err.message}finally{busy=false;render()}};
