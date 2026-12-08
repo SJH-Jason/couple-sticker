@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "revision": 0,
+  "current": 1,
+  "cards": [
+    {
+      "number": 1,
+      "slots": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "completed_at": null
+    }
+  ],
+  "available": [],
+  "history": []
+}
