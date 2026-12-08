@@ -8,6 +8,32 @@
 - `index.html`：兩個入口選單；可直接分享各自入口網址。
 - 13 張圓形 SVG 預設素材；可替換為照片 PNG/JPG/WebP。
 - 操作紀錄存於同一份 JSON，透過唯一操作 ID 避免重複處理。
+- **兌換禮物／願望**：女友端集滿 30 格後，那張卡出現「🎁 兌換禮物／願望」按鈕；找對方換完後按下，該卡蓋上「已兌換 ♡」可愛章（可對任一張歷史卡兌換，兌換過不可再按）。集滿即可開新卡，與兌換互相獨立、不卡關。
+
+---
+
+## 🚀 快速設定（手機兩分鐘，照這個做就好）
+
+已部署網址（存書籤）：
+- 派發（男友）：`https://sjh-jason.github.io/couple-sticker/sender.html`
+- 收集（女友）：`https://sjh-jason.github.io/couple-sticker/receiver.html`
+
+**步驟一：建一把 Token（只要一把，兩人共用）**
+1. 手機開 `https://github.com/settings/personal-access-tokens/new`
+2. Token name 隨便取（例 `couple-sticker`）；Expiration 建議 1 year
+3. Repository access → **Only select repositories** → 只勾 **`couple-sticker-data`**
+4. Permissions → Repository permissions → **Contents** 設為 **Read and write**
+5. Generate → 複製那串 `github_pat_...`（只顯示一次）
+
+**步驟二：貼進網頁**
+- 男友開 sender.html、女友開 receiver.html → 右上 ⚙️ 設定 → 貼上 Token → 連接
+- 看到狀態列顯示「GitHub 已連線 · 每 20 秒同步」= 成功
+
+**同一隻手機先自己測**：開兩個分頁，一個 sender、一個 receiver，都貼同一把 Token。在 sender 派發 → 切到 receiver（等最多 20 秒或按重新整理圖示）→ 貼紙出現 → 貼到格子。走一遍：派發 → 收集 → 集滿 → 🎁 兌換蓋章。都正常後再把網址＋Token 傳給女友。
+
+> ⚠️ Token = 資料庫鑰匙。只貼進網頁設定框（只存在瀏覽器當下、重整就消失）。**別貼進聊天、別截圖、別放進任何公開檔案。** 傳給女友用你們私下訊息。
+
+---
 
 ## 1. 先試玩（不需要任何帳號）
 
