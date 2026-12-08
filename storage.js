@@ -1,7 +1,8 @@
 (function(){
   'use strict';
   const C=window.StickerCore, cfg=window.STICKER_CONFIG;
-  const KEY='couple-sticker-v01:state'; let token='', mode='local';
+  const KEY='couple-sticker-v01:state', TKEY='couple-sticker-v01:token'; let token='', mode='local';
+  const savedToken=()=>{try{return localStorage.getItem(TKEY)||''}catch{return''}};
   const localRead=()=>{const raw=localStorage.getItem(KEY);return raw?C.validate(JSON.parse(raw)):C.initial()};
   const localWrite=s=>localStorage.setItem(KEY,JSON.stringify(s));
   const url=()=>{const {owner,repo,path}=cfg.github;return `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`};
@@ -25,6 +26,6 @@
       if(r.ok)return next;if(r.status===409){continue;}throw Error(`GitHub 儲存失敗 (${r.status})`);
     }throw Error('同時更新衝突，請再試一次');
   }
-  async function connect(t){const old=token;token=t.trim();if(!token)throw Error('請輸入權杖');try{const {state}=await ghRead();mode='github';return state}catch(e){token=old;throw e}}
-  window.StickerStore={read,update,connect,mode:()=>mode,disconnect:()=>{token='';mode='local';return localRead()},key:KEY};
+  async function connect(t,remember){const old=token;token=t.trim();if(!token)throw Error('請輸入權杖');try{const {state}=await ghRead();mode='github';try{if(remember)localStorage.setItem(TKEY,token);else localStorage.removeItem(TKEY)}catch{}return state}catch(e){token=old;throw e}}
+  window.StickerStore={read,update,connect,mode:()=>mode,disconnect:()=>{token='';mode='local';try{localStorage.removeItem(TKEY)}catch{}return localRead()},key:KEY,savedToken,hasSaved:()=>Boolean(savedToken())};
 })();
